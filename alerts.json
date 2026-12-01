@@ -1,0 +1,8 @@
+{
+  "moveThresholdPct": 8,
+  "targets": [],
+  "fearGreed": { "low": 20, "high": 80 },
+  "botSignals": true,
+  "feePct": 1.5,
+  "days": 90
+}
