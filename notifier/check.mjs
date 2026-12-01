@@ -1,6 +1,6 @@
 // Runs hourly in GitHub Actions. Checks prices against alerts.json and pushes alerts to your phone via ntfy.
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
-import { COINS, DEFAULT_RULES, fetchPrices, fetchHistory, fetchFearGreed, runBots, checkAlerts } from '../engine.js';
+import { COINS, DEFAULT_RULES, fetchPrices, fetchHistory, fetchFearGreed, runBots, checkAlerts, patient } from '../engine.js';
 
 const TOPIC = process.env.NTFY_TOPIC;
 if (!TOPIC) { console.error('Missing NTFY_TOPIC secret — see README step 5.'); process.exit(1); }
@@ -12,7 +12,7 @@ const rules = { ...DEFAULT_RULES, ...cfg };
 const state = readJson('notifier/state.json', { seen: {}, lastPrices: {}, lastBotDay: null });
 const today = new Date().toISOString().slice(0, 10);
 
-const prices = await fetchPrices();
+const prices = await patient(() => fetchPrices());
 let fng = {};
 try { fng = await fetchFearGreed((cfg.days || 90) + 10); } catch (e) { console.log('Fear & Greed skipped:', e.message); }
 const fngToday = fng[Object.keys(fng).sort().pop()];
@@ -22,8 +22,8 @@ let bots = null;
 if (rules.botSignals && state.lastBotDay !== today) {
   try {
     const hist = {};
-    for (const c of COINS) { hist[c.id] = await fetchHistory(c.id, cfg.days || 90); await sleep(4000); }
-    bots = runBots(hist, fng, { start: 14, feePct: cfg.feePct ?? 1.5, latest: prices });
+    for (const c of COINS) { hist[c.id] = await patient(() => fetchHistory(c.id, cfg.days || 90)); await sleep(10000); }
+    bots = runBots(hist, fng, { start: 14, feePct: cfg.feePct ?? 1.5, latest: prices, windowDays: cfg.days || 90 });
     state.lastBotDay = today;
   } catch (e) { console.log('Bot check skipped this hour:', e.message); }
 }

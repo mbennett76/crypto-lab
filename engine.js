@@ -60,9 +60,18 @@ export const BOTS = [
 ];
 
 // hist: { coinId: { 'YYYY-MM-DD': price } }, fng: { date: {value} }, start: dollars, feePct
-export function runBots(hist, fng, { start = 14, feePct = DEFAULT_FEE_PCT, latest = null } = {}) {
+// Fetch with patience: CoinGecko's free tier refuses bursts, so back off and retry.
+export async function patient(fn, { waits = [20000, 45000, 60000], onWait = () => {}, sleep = ms => new Promise(r => setTimeout(r, ms)) } = {}) {
+  for (let i = 0; ; i++) {
+    try { return await fn(); }
+    catch (e) { if (i >= waits.length) throw e; onWait(waits[i]); await sleep(waits[i]); }
+  }
+}
+
+export function runBots(hist, fng, { start = 14, feePct = DEFAULT_FEE_PCT, latest = null, windowDays = null } = {}) {
   const f = feePct / 100;
-  const dates = Object.keys(hist.bitcoin || {}).sort().filter(d => COINS.every(c => hist[c.id] && hist[c.id][d] != null));
+  let dates = Object.keys(hist.bitcoin || {}).sort().filter(d => COINS.every(c => hist[c.id] && hist[c.id][d] != null));
+  if (windowDays) dates = dates.slice(-(windowDays + 1));
   if (dates.length < 15) return { dates, results: [] };
   const px = (id, i) => (latest && i === dates.length - 1 && latest[id]) ? latest[id].price : hist[id][dates[i]];
 

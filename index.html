@@ -125,7 +125,7 @@ pre{background:var(--card);padding:12px;border-radius:10px;overflow-x:auto;font-
 </nav>
 
 <script type="module">
-import { COINS, BOTS, DEFAULT_RULES, DEFAULT_FEE_PCT, fetchPrices, fetchHistory, fetchFearGreed, runBots, checkAlerts, fmtCad, symOf } from './engine.js';
+import { COINS, BOTS, DEFAULT_RULES, DEFAULT_FEE_PCT, fetchPrices, fetchHistory, fetchFearGreed, runBots, checkAlerts, fmtCad, symOf, patient } from './engine.js';
 {
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -133,6 +133,7 @@ const load = (k, d) => { try { const v = localStorage.getItem('lab.' + k); retur
 const save = (k, v) => { try { localStorage.setItem('lab.' + k, JSON.stringify(v)); } catch {} };
 const COLORS = ['#8a8d9c', '#e8a317', '#1d2bd8', '#c4261d', '#0b9a6d'];
 
+try { localStorage.removeItem('lab.hist'); } catch {}
 let rules = { ...DEFAULT_RULES, ...load('rules', {}) };
 let fee = load('fee', DEFAULT_FEE_PCT);
 let days = load('days', 90);
@@ -149,39 +150,43 @@ document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
 
 // ---- data loading ----
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-async function loadHistory(force) {
-  const cache = load('hist', null);
-  if (!force && cache && cache.days === days && Date.now() - cache.t < 6 * 3600e3) { hist = cache.h; return; }
-  hist = {};
+// History is downloaded once (180 days) and reused for every window. Each coin is saved
+// as soon as it arrives, so a slow or interrupted first load picks up where it left off.
+const HIST_DAYS = 180, HIST_TTL = 6 * 3600e3;
+async function loadHistory() {
+  let fetched = 0;
   for (let i = 0; i < COINS.length; i++) {
+    const id = COINS[i].id, c = load('h.' + id, null);
+    if (c && Date.now() - c.t < HIST_TTL) { hist[id] = c.p; continue; }
+    if (fetched) await sleep(7000);
     $('status').textContent = `Loading history ${i + 1} of ${COINS.length}…`;
-    for (let tries = 0; ; tries++) {
-      try { hist[COINS[i].id] = await fetchHistory(COINS[i].id, days); break; }
-      catch (e) { if (tries >= 3) throw e; $('status').textContent = 'Price service busy, retrying…'; await sleep(15000); }
-    }
-    await sleep(2500);
+    hist[id] = await patient(() => fetchHistory(id, HIST_DAYS), { onWait: ms => { $('status').textContent = `Price service is pacing us — retrying in ${ms / 1000}s (${i + 1} of ${COINS.length})…`; } });
+    save('h.' + id, { t: Date.now(), p: hist[id] }); fetched++;
   }
-  save('hist', { t: Date.now(), days, h: hist });
 }
-async function refresh(forceHist) {
+const recompute = () => { bots = runBots(hist, fng, { start: 14, feePct: fee, latest: prices, windowDays: days }); };
+let busy = false;
+async function refresh() {
+  if (busy) return; busy = true;
   try {
     $('status').textContent = 'Updating prices…';
     prices = await fetchPrices(); save('prices', prices);
-    try { fng = await fetchFearGreed(days + 10); } catch { fng = {}; }
-    await loadHistory(forceHist);
-    bots = runBots(hist, fng, { start: 14, feePct: fee, latest: prices });
+    try { fng = await fetchFearGreed(HIST_DAYS + 10); } catch { fng = {}; }
+    await loadHistory();
+    recompute();
     renderAll(); runAlerts();
     $('status').textContent = 'Updated ' + new Date().toLocaleTimeString('en-CA', { hour: 'numeric', minute: '2-digit' });
   } catch (e) {
-    $('status').innerHTML = '<span class="err">' + esc(e.message) + '</span>';
+    $('status').innerHTML = '<span class="err">Couldn\'t finish loading — will retry in 5 min</span>';
     renderAll();
   }
+  busy = false;
 }
 
 // ---- bots tab ----
 function renderWin() {
   $('win').innerHTML = [30, 90, 180].map(d => `<button data-d="${d}" class="${d === days ? 'on' : ''}">${d} days</button>`).join('');
-  $('win').querySelectorAll('button').forEach(b => b.onclick = () => { days = +b.dataset.d; save('days', days); renderWin(); refresh(true); });
+  $('win').querySelectorAll('button').forEach(b => b.onclick = () => { days = +b.dataset.d; save('days', days); renderWin(); if (Object.keys(hist).length === COINS.length) { recompute(); renderBots(); draw(); } });
 }
 function renderBots() {
   $('feeLbl').textContent = fee + '%';
@@ -259,7 +264,7 @@ function saveRules() { save('rules', rules); save('fee', fee); renderRules(); }
   rules.moveThresholdPct = +$('rMove').value || 8;
   rules.fearGreed = { low: +$('rLow').value, high: +$('rHigh').value };
   rules.botSignals = $('rBot').checked;
-  const nf = +$('rFee').value; if (nf >= 0 && nf !== fee) { fee = nf; bots = runBots(hist, fng, { start: 14, feePct: fee, latest: prices }); renderBots(); draw(); }
+  const nf = +$('rFee').value; if (nf >= 0 && nf !== fee) { fee = nf; if (Object.keys(hist).length === COINS.length) { recompute(); renderBots(); draw(); } }
   saveRules();
 });
 const addTarget = dir => { const v = +$('tPrice').value; if (!v) return; rules.targets.push({ coin: $('tCoin').value, [dir]: v }); $('tPrice').value = ''; saveRules(); };
@@ -294,8 +299,8 @@ function renderAll() { renderWin(); renderBots(); draw(); renderPrices(); render
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 renderAll();
-refresh(false);
-setInterval(() => refresh(false), 5 * 60e3);
+refresh();
+setInterval(refresh, 5 * 60e3);
 }
 </script>
 </body>
