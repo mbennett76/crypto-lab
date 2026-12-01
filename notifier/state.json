@@ -1,0 +1,16 @@
+{
+  "seen": {
+    "fng-low-2026-12-01": 1796147357876
+  },
+  "lastPrices": {
+    "bitcoin": 86573,
+    "ethereum": 2409.91,
+    "solana": 104.63,
+    "ripple": 1.36,
+    "dogecoin": 0.084502,
+    "cardano": 0.21483,
+    "chainlink": 13.07,
+    "avalanche-2": 9.42
+  },
+  "lastBotDay": "2026-12-01"
+}
