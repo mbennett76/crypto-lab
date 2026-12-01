@@ -170,7 +170,8 @@ async function refresh() {
   if (busy) return; busy = true;
   try {
     $('status').textContent = 'Updating prices…';
-    prices = await fetchPrices(); save('prices', prices);
+    try { prices = await patient(fetchPrices, { waits: [20000, 45000], onWait: ms => { $('status').textContent = `Price service is pacing us — retrying in ${ms / 1000}s…`; } }); save('prices', prices); }
+    catch (e) { if (!Object.keys(prices).length) throw e; }
     try { fng = await fetchFearGreed(HIST_DAYS + 10); } catch { fng = {}; }
     await loadHistory();
     recompute();
