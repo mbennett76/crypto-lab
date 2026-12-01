@@ -125,7 +125,7 @@ pre{background:var(--card);padding:12px;border-radius:10px;overflow-x:auto;font-
 </nav>
 
 <script type="module">
-import { COINS, BOTS, DEFAULT_RULES, DEFAULT_FEE_PCT, fetchPrices, fetchHistory, fetchFearGreed, runBots, checkAlerts, fmtCad, symOf, patient } from './engine.js';
+import { COINS, BOTS, DEFAULT_RULES, DEFAULT_FEE_PCT, fetchPrices, fetchHistory, fetchFearGreed, runBots, checkAlerts, fmtCad, symOf, patient } from './engine.js?v=2';
 {
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
