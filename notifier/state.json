@@ -3,17 +3,21 @@
     "fng-low-2026-12-01": 1796147357876,
     "fng-low-2026-12-02": 1796220020212,
     "move-bitcoin-down-2026-12-03": 1796316241192,
-    "fng-low-2026-12-03": 1796316241234
+    "fng-low-2026-12-03": 1796316241234,
+    "move-bitcoin-down-2026-12-04": 1796375630491,
+    "move-ripple-down-2026-12-04": 1796375630581,
+    "fng-low-2026-12-04": 1796375630612,
+    "bot-dip-SELL-bitcoin-2026-12-04": 1796375630641
   },
   "lastPrices": {
-    "bitcoin": 77411,
-    "ethereum": 2309.16,
-    "solana": 97.99,
-    "ripple": 1.26,
-    "dogecoin": 0.080441,
-    "cardano": 0.201667,
-    "chainlink": 12.41,
-    "avalanche-2": 9
+    "bitcoin": 72613,
+    "ethereum": 2207.33,
+    "solana": 95.42,
+    "ripple": 1.17,
+    "dogecoin": 0.078275,
+    "cardano": 0.1966,
+    "chainlink": 12.01,
+    "avalanche-2": 8.62
   },
-  "lastBotDay": "2026-12-03"
+  "lastBotDay": "2026-12-04"
 }
