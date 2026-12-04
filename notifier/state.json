@@ -10,14 +10,14 @@
     "bot-dip-SELL-bitcoin-2026-12-04": 1796375630641
   },
   "lastPrices": {
-    "bitcoin": 72613,
-    "ethereum": 2207.33,
-    "solana": 95.42,
-    "ripple": 1.17,
-    "dogecoin": 0.078275,
-    "cardano": 0.1966,
-    "chainlink": 12.01,
-    "avalanche-2": 8.62
+    "bitcoin": 70524,
+    "ethereum": 2189.87,
+    "solana": 90.05,
+    "ripple": 1.11,
+    "dogecoin": 0.07697,
+    "cardano": 0.191461,
+    "chainlink": 11.68,
+    "avalanche-2": 8.38
   },
   "lastBotDay": "2026-12-04"
 }
