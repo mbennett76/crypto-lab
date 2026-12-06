@@ -27,14 +27,14 @@
     "move-avalanche-2-up-2026-12-06": 1796577330132
   },
   "lastPrices": {
-    "bitcoin": 66519,
-    "ethereum": 2062.44,
-    "solana": 88.51,
-    "ripple": 1.11,
-    "dogecoin": 0.069854,
-    "cardano": 0.184042,
-    "chainlink": 10.83,
-    "avalanche-2": 8.14
+    "bitcoin": 65825,
+    "ethereum": 2041.2,
+    "solana": 86.68,
+    "ripple": 1.093,
+    "dogecoin": 0.069513,
+    "cardano": 0.182552,
+    "chainlink": 10.7,
+    "avalanche-2": 8.05
   },
   "lastBotDay": "2026-12-06"
 }
