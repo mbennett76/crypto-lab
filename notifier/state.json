@@ -7,17 +7,18 @@
     "bot-dip-BUY-bitcoin-2026-12-11": 1796968858482,
     "fng-low-2026-12-12": 1797087444959,
     "fng-low-2026-12-13": 1797141695438,
-    "fng-low-2026-12-14": 1797242666658
+    "fng-low-2026-12-14": 1797242666658,
+    "fng-low-2026-12-15": 1797320821092
   },
   "lastPrices": {
-    "bitcoin": 67384,
-    "ethereum": 2101.67,
-    "solana": 82.42,
-    "ripple": 1.12,
-    "dogecoin": 0.068168,
-    "cardano": 0.178378,
-    "chainlink": 10.38,
-    "avalanche-2": 8.22
+    "bitcoin": 63946,
+    "ethereum": 1975.25,
+    "solana": 79.57,
+    "ripple": 1.064,
+    "dogecoin": 0.064186,
+    "cardano": 0.169326,
+    "chainlink": 9.82,
+    "avalanche-2": 7.9
   },
-  "lastBotDay": "2026-12-14"
+  "lastBotDay": "2026-12-15"
 }
