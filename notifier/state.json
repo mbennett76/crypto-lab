@@ -19,14 +19,14 @@
     "move-solana-up-2026-12-19": 1797686547221
   },
   "lastPrices": {
-    "bitcoin": 67448,
-    "ethereum": 2220.61,
-    "solana": 85.97,
-    "ripple": 1.13,
-    "dogecoin": 0.071289,
-    "cardano": 0.191705,
-    "chainlink": 11.37,
-    "avalanche-2": 8.78
+    "bitcoin": 67912,
+    "ethereum": 2246.46,
+    "solana": 86.73,
+    "ripple": 1.14,
+    "dogecoin": 0.0721,
+    "cardano": 0.192808,
+    "chainlink": 11.38,
+    "avalanche-2": 8.85
   },
   "lastBotDay": "2026-12-19"
 }
