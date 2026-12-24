@@ -1,11 +1,5 @@
 {
   "seen": {
-    "move-ethereum-up-2026-12-17": 1797527709389,
-    "move-solana-up-2026-12-17": 1797527709429,
-    "move-dogecoin-up-2026-12-17": 1797527709442,
-    "move-cardano-up-2026-12-17": 1797527709456,
-    "move-chainlink-up-2026-12-17": 1797527709470,
-    "move-avalanche-2-up-2026-12-17": 1797527709484,
     "move-chainlink-up-2026-12-18": 1797557640042,
     "fng-low-2026-12-18": 1797557640090,
     "fng-low-2026-12-19": 1797640949972,
@@ -19,14 +13,14 @@
     "fng-low-2026-12-24": 1798080400905
   },
   "lastPrices": {
-    "bitcoin": 69368,
-    "ethereum": 2251.8,
-    "solana": 86.7,
-    "ripple": 1.13,
-    "dogecoin": 0.072265,
-    "cardano": 0.187814,
-    "chainlink": 11.34,
-    "avalanche-2": 8.56
+    "bitcoin": 71282,
+    "ethereum": 2262.76,
+    "solana": 87.83,
+    "ripple": 1.17,
+    "dogecoin": 0.07269,
+    "cardano": 0.189789,
+    "chainlink": 11.46,
+    "avalanche-2": 8.64
   },
   "lastBotDay": "2026-12-24"
 }
