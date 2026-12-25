@@ -12,14 +12,14 @@
     "fng-low-2026-12-25": 1798168521029
   },
   "lastPrices": {
-    "bitcoin": 70826,
-    "ethereum": 2250.75,
-    "solana": 87.19,
-    "ripple": 1.16,
-    "dogecoin": 0.071349,
-    "cardano": 0.185209,
-    "chainlink": 11.19,
-    "avalanche-2": 8.45
+    "bitcoin": 71716,
+    "ethereum": 2282.67,
+    "solana": 88.19,
+    "ripple": 1.17,
+    "dogecoin": 0.07225,
+    "cardano": 0.186217,
+    "chainlink": 11.39,
+    "avalanche-2": 8.49
   },
   "lastBotDay": "2026-12-25"
 }
