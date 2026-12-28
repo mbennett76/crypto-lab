@@ -1,6 +1,5 @@
 {
   "seen": {
-    "fng-low-2026-12-21": 1797832668597,
     "fng-low-2026-12-22": 1797912050274,
     "fng-low-2026-12-23": 1797986178380,
     "fng-low-2026-12-24": 1798080400905,
@@ -10,14 +9,14 @@
     "fng-low-2026-12-28": 1798420995035
   },
   "lastPrices": {
-    "bitcoin": 70525,
-    "ethereum": 2259.41,
-    "solana": 85.76,
-    "ripple": 1.13,
-    "dogecoin": 0.069122,
-    "cardano": 0.17796,
-    "chainlink": 11.03,
-    "avalanche-2": 8.17
+    "bitcoin": 69411,
+    "ethereum": 2206.09,
+    "solana": 84.38,
+    "ripple": 1.11,
+    "dogecoin": 0.067545,
+    "cardano": 0.176667,
+    "chainlink": 10.73,
+    "avalanche-2": 7.98
   },
   "lastBotDay": "2026-12-28"
 }
